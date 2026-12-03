@@ -8,6 +8,7 @@ import { PageSpinner } from "@/components/page-spinner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export function OperationsPage() {
   const { data, isLoading } = useQuery(dayQuery(cairoToday()));
@@ -35,6 +36,7 @@ function TxForm({ balance }: { balance: number }) {
   const [otherKarat, setOtherKarat] = useState("");
   const [amount, setAmount] = useState("");
   const [goldPrice, setGoldPrice] = useState("");
+  const [notes, setNotes] = useState("");
   const [requestId, setRequestId] = useState(() => crypto.randomUUID());
 
   const karatNum = karat === "other" ? Number(otherKarat) : Number(karat);
@@ -61,6 +63,7 @@ function TxForm({ balance }: { balance: number }) {
         p_karat: karatNum,
         p_amount: amt,
         p_gold_price: price,
+        p_notes: notes.trim() || null,
       });
       if (error) throw error;
     },
@@ -74,6 +77,7 @@ function TxForm({ balance }: { balance: number }) {
       setWeight("");
       setAmount("");
       setGoldPrice("");
+      setNotes("");
       setOtherKarat("");
       setRequestId(crypto.randomUUID());
       qc.invalidateQueries();
@@ -197,6 +201,16 @@ function TxForm({ balance }: { balance: number }) {
             value={goldPrice}
             onChange={(e) => setGoldPrice(e.target.value)}
             required
+          />
+        </div>
+        <div className="sm:col-span-2">
+          <Label htmlFor="notes">ملاحظات (اختياري)</Label>
+          <Textarea
+            id="notes"
+            className="mt-1 min-h-20"
+            maxLength={1000}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
           />
         </div>
       </div>

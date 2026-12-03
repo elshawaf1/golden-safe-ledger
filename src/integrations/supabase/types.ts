@@ -124,6 +124,7 @@ export type Database = {
           gold_price: number;
           id: string;
           karat: number;
+          notes: string | null;
           product_name: string;
           request_id: string;
           transaction_type: string;
@@ -138,6 +139,7 @@ export type Database = {
           gold_price?: number;
           id?: string;
           karat: number;
+          notes?: string | null;
           product_name: string;
           request_id: string;
           transaction_type: string;
@@ -151,6 +153,7 @@ export type Database = {
           gold_price?: number;
           id?: string;
           karat?: number;
+          notes?: string | null;
           product_name?: string;
           request_id?: string;
           transaction_type?: string;
@@ -180,6 +183,7 @@ export type Database = {
           p_amount: number;
           p_gold_price: number;
           p_karat: number;
+          p_notes?: string | null;
           p_product: string;
           p_request_id: string;
           p_type: string;

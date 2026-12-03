@@ -145,6 +145,7 @@ export function TransactionsTable({ transactions }: { transactions: Tx[] }) {
             <th className="p-3 text-start">العيار</th>
             <th className="p-3 text-start">سعر الجرام</th>
             <th className="p-3 text-start">المبلغ</th>
+            <th className="p-3 text-start">ملاحظات</th>
           </tr>
         </thead>
         <tbody>
@@ -163,6 +164,7 @@ export function TransactionsTable({ transactions }: { transactions: Tx[] }) {
               <td className="p-3 tabular-nums">{t.karat}</td>
               <td className="p-3 whitespace-nowrap tabular-nums">{egp(t.gold_price)}</td>
               <td className="p-3 whitespace-nowrap font-semibold tabular-nums">{egp(t.amount)}</td>
+              <td className="p-3 min-w-32 text-muted-foreground">{t.notes ?? "—"}</td>
             </tr>
           ))}
         </tbody>
