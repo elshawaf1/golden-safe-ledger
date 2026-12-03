@@ -7,21 +7,36 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SHOP_NAME, errorMessage } from "@/lib/shop";
 
+const ACCESS_PASSWORD = "gold2026";
+const INTERNAL_EMAIL = "gold2026@shop.local";
+
 export function AuthPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (password !== ACCESS_PASSWORD) {
+      toast.error("كلمة المرور غير صحيحة");
+      return;
+    }
     setBusy(true);
     try {
-      const signIn = await supabase.auth.signInWithPassword({ email, password });
+      const signIn = await supabase.auth.signInWithPassword({
+        email: INTERNAL_EMAIL,
+        password: ACCESS_PASSWORD,
+      });
       if (signIn.error) {
-        const signUp = await supabase.auth.signUp({ email, password });
+        const signUp = await supabase.auth.signUp({
+          email: INTERNAL_EMAIL,
+          password: ACCESS_PASSWORD,
+        });
         if (signUp.error) throw signUp.error;
-        const retry = await supabase.auth.signInWithPassword({ email, password });
+        const retry = await supabase.auth.signInWithPassword({
+          email: INTERNAL_EMAIL,
+          password: ACCESS_PASSWORD,
+        });
         if (retry.error) throw retry.error;
       }
       navigate("/dashboard", { replace: true });
@@ -37,28 +52,15 @@ export function AuthPage() {
       <div className="w-full max-w-sm rounded-2xl border bg-card p-6 shadow-sm">
         <div className="mx-auto mb-3 h-12 w-12 rounded-full bg-primary" aria-hidden />
         <h1 className="text-center text-2xl font-bold">{SHOP_NAME}</h1>
-        <p className="mt-2 text-center text-sm text-muted-foreground">
-          أدخل بريدك وكلمة المرور للدخول أو إنشاء حساب جديد.
-        </p>
+        <p className="mt-2 text-center text-sm text-muted-foreground">أدخل كلمة المرور للدخول.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
-          <div>
-            <Label htmlFor="email">البريد الإلكتروني</Label>
-            <Input
-              id="email"
-              type="email"
-              dir="ltr"
-              className="mt-1 h-12"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
           <div>
             <Label htmlFor="password">كلمة المرور</Label>
             <Input
               id="password"
               type="password"
               dir="ltr"
+              autoFocus
               className="mt-1 h-12"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -66,7 +68,7 @@ export function AuthPage() {
             />
           </div>
           <Button type="submit" size="lg" className="h-12 w-full" disabled={busy}>
-            {busy ? "جارٍ..." : "دخول / إنشاء حساب"}
+            {busy ? "جارٍ..." : "دخول"}
           </Button>
         </form>
       </div>

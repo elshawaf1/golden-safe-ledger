@@ -65,13 +65,13 @@ To recreate it on another project, run that SQL file in the Supabase SQL editor.
 
 ### Accounts
 
-Email confirmation is disabled on the **golden** project, so there is one simple flow: go to
-`/auth`, enter an email and a password, and the app signs in — creating the account first if
-it does not exist. No email confirmation step.
+There is a single shared password, `gold2026`. The login page asks only for that password.
+On first login the app creates the internal Supabase user automatically, then signs in.
 
+- The password is hard-coded in the frontend bundle, so it only keeps casual users out — it
+  is not real security. Anyone who reads the JavaScript can find it.
+- For proper per-user security, replace this with Supabase email/password accounts.
 - Supabase enforces a minimum password length of 6 characters (platform limit).
-- You can also create users manually in Supabase Dashboard → **Authentication** → **Users**.
-- The Site URL and redirect allow-list point at the deployed Pages URL.
 
 ## Scripts
 
