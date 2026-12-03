@@ -2,7 +2,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export const SHOP_NAME = "الصفا والمروة";
-export const KARATS = [24, 22, 21, 18, 14] as const;
+export const KARATS = [24, 21, 18] as const;
 
 export function cairoToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
