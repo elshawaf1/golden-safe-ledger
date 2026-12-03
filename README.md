@@ -56,7 +56,8 @@ source of truth is [`drizzle/migrations/0000_safe_management.sql`](drizzle/migra
 It creates:
 
 - `business_days` — opening/closing balances and daily totals.
-- `transactions` — sales and purchases (product, weight, karat, amount).
+- `transactions` — sales and purchases (product, weight, karat, amount, and the gold price
+  per gram at the time of the transaction).
 - `safe_transactions` — every balance movement (opening, sale, purchase, manual add/deduct).
 - Atomic functions and RLS read policies for signed-in users.
 

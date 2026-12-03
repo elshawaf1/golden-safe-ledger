@@ -34,10 +34,12 @@ function TxForm({ balance }: { balance: number }) {
   const [karat, setKarat] = useState("21");
   const [otherKarat, setOtherKarat] = useState("");
   const [amount, setAmount] = useState("");
+  const [goldPrice, setGoldPrice] = useState("");
   const [requestId, setRequestId] = useState(() => crypto.randomUUID());
 
   const karatNum = karat === "other" ? Number(otherKarat) : Number(karat);
   const amt = Number(amount);
+  const price = Number(goldPrice);
   const insufficient = type === "purchase" && amt > balance;
   const valid =
     product.trim() !== "" &&
@@ -46,6 +48,7 @@ function TxForm({ balance }: { balance: number }) {
     karatNum >= 1 &&
     karatNum <= 24 &&
     amt > 0 &&
+    price > 0 &&
     !insufficient;
 
   const m = useMutation({
@@ -57,6 +60,7 @@ function TxForm({ balance }: { balance: number }) {
         p_weight: Number(weight),
         p_karat: karatNum,
         p_amount: amt,
+        p_gold_price: price,
       });
       if (error) throw error;
     },
@@ -69,6 +73,7 @@ function TxForm({ balance }: { balance: number }) {
       setProduct("");
       setWeight("");
       setAmount("");
+      setGoldPrice("");
       setOtherKarat("");
       setRequestId(crypto.randomUUID());
       qc.invalidateQueries();
@@ -177,6 +182,22 @@ function TxForm({ balance }: { balance: number }) {
               المبلغ أكبر من رصيد الخزنة ({egp(balance)})
             </p>
           )}
+        </div>
+        <div>
+          <Label htmlFor="gold-price">
+            سعر الذهب وقت {type === "sale" ? "البيع" : "الشراء"} (ج.م/جم)
+          </Label>
+          <Input
+            id="gold-price"
+            type="number"
+            inputMode="decimal"
+            min="0.01"
+            step="0.01"
+            className="mt-1 h-12"
+            value={goldPrice}
+            onChange={(e) => setGoldPrice(e.target.value)}
+            required
+          />
         </div>
       </div>
       <Button
