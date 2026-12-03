@@ -14,13 +14,191 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      business_days: {
+        Row: {
+          business_date: string
+          closing_balance: number
+          created_at: string
+          id: string
+          opened_by: string | null
+          opening_balance: number
+          purchases_count: number
+          sales_count: number
+          total_additions: number
+          total_deductions: number
+          total_purchases: number
+          total_sales: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          business_date: string
+          closing_balance: number
+          created_at?: string
+          id?: string
+          opened_by?: string | null
+          opening_balance: number
+          purchases_count?: number
+          sales_count?: number
+          total_additions?: number
+          total_deductions?: number
+          total_purchases?: number
+          total_sales?: number
+          updated_at?: string
+        }
+        Update: {
+          business_date?: string
+          closing_balance?: number
+          created_at?: string
+          id?: string
+          opened_by?: string | null
+          opening_balance?: number
+          purchases_count?: number
+          sales_count?: number
+          total_additions?: number
+          total_deductions?: number
+          total_purchases?: number
+          total_sales?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      safe_transactions: {
+        Row: {
+          amount: number
+          balance_after: number
+          balance_before: number
+          business_day_id: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          movement_type: string
+          related_transaction_id: string | null
+          request_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          balance_after: number
+          balance_before: number
+          business_day_id: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          movement_type: string
+          related_transaction_id?: string | null
+          request_id: string
+        }
+        Update: {
+          amount?: number
+          balance_after?: number
+          balance_before?: number
+          business_day_id?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          movement_type?: string
+          related_transaction_id?: string | null
+          request_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "safe_transactions_business_day_id_fkey"
+            columns: ["business_day_id"]
+            isOneToOne: false
+            referencedRelation: "business_days"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "safe_transactions_related_transaction_id_fkey"
+            columns: ["related_transaction_id"]
+            isOneToOne: true
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      transactions: {
+        Row: {
+          amount: number
+          business_day_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          karat: number
+          product_name: string
+          request_id: string
+          transaction_type: string
+          weight_grams: number
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          business_day_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          karat: number
+          product_name: string
+          request_id: string
+          transaction_type: string
+          weight_grams: number
+        }
+        Update: {
+          amount?: number
+          business_day_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          karat?: number
+          product_name?: string
+          request_id?: string
+          transaction_type?: string
+          weight_grams?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_business_day_id_fkey"
+            columns: ["business_day_id"]
+            isOneToOne: false
+            referencedRelation: "business_days"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      open_business_day: {
+        Args: { p_opening: number; p_request_id: string }
+        Returns: string
+      }
+      record_gold_transaction: {
+        Args: {
+          p_amount: number
+          p_karat: number
+          p_product: string
+          p_request_id: string
+          p_type: string
+          p_weight: number
+        }
+        Returns: string
+      }
+      record_manual_adjustment: {
+        Args: {
+          p_amount: number
+          p_description: string
+          p_direction: string
+          p_request_id: string
+        }
+        Returns: string
+      }
+      shop_today: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never
