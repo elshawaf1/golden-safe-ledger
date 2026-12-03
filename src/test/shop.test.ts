@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { cairoToday, egp, isOutflow, MOVEMENT_LABELS } from "@/lib/shop";
 
 describe("shop helpers", () => {
-  it("formats EGP amounts with two decimals", () => {
-    expect(egp(1234.5)).toBe("١٬٢٣٤٫٥٠ ج.م");
+  it("drops trailing zeros instead of forcing decimals", () => {
+    expect(egp(100)).toBe("١٠٠ ج.م");
+    expect(egp(1234.5)).toBe("١٬٢٣٤٫٥ ج.م");
+    expect(egp(12.25)).toBe("١٢٫٢٥ ج.م");
   });
 
   it("treats purchases and manual deductions as outflows", () => {

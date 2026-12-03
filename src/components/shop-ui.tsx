@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { egp, errorMessage, formatTime, isOutflow, MOVEMENT_LABELS } from "@/lib/shop";
+import { egp, errorMessage, formatTime, grams, isOutflow, MOVEMENT_LABELS } from "@/lib/shop";
 import type { Database } from "@/integrations/supabase/types";
 
 type Movement = Database["public"]["Tables"]["safe_transactions"]["Row"];
@@ -159,7 +159,7 @@ export function TransactionsTable({ transactions }: { transactions: Tx[] }) {
                 </span>
               </td>
               <td className="p-3 min-w-32">{t.product_name}</td>
-              <td className="p-3 whitespace-nowrap tabular-nums">{t.weight_grams} جم</td>
+              <td className="p-3 whitespace-nowrap tabular-nums">{grams(t.weight_grams)}</td>
               <td className="p-3 tabular-nums">{t.karat}</td>
               <td className="p-3 whitespace-nowrap tabular-nums">{egp(t.gold_price)}</td>
               <td className="p-3 whitespace-nowrap font-semibold tabular-nums">{egp(t.amount)}</td>

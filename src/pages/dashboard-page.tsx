@@ -46,7 +46,7 @@ export function DashboardPage() {
           </div>
           <section>
             <h2 className="mb-3 text-lg font-bold">آخر الحركات</h2>
-            <MovementsTable movements={data.movements.slice(0, 8)} />
+            <MovementsTable movements={data.movements.slice(-8)} />
           </section>
         </>
       )}

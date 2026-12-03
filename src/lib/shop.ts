@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
-export const SHOP_NAME = "محل الذهب";
+export const SHOP_NAME = "الصفا والمروة";
 export const KARATS = [24, 22, 21, 18, 14] as const;
 
 export function cairoToday(): string {
@@ -9,7 +9,7 @@ export function cairoToday(): string {
 }
 
 const egpFmt = new Intl.NumberFormat("ar-EG", {
-  minimumFractionDigits: 2,
+  minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 });
 export const egp = (n: number | string | null | undefined) =>
@@ -63,7 +63,7 @@ export const dayQuery = (date: string) =>
           .from("safe_transactions")
           .select("*")
           .eq("business_day_id", day.id)
-          .order("created_at", { ascending: false }),
+          .order("created_at", { ascending: true }),
       ]);
       if (tx.error) throw tx.error;
       if (mv.error) throw mv.error;

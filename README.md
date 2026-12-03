@@ -1,4 +1,4 @@
-# Golden Safe Ledger — نظام إدارة محل الذهب
+# الصفا والمروة — نظام إدارة محل الذهب
 
 A static, Arabic (RTL) gold-shop management app for daily sales, purchases, cash-safe
 movements, and per-day history. Built with React, Vite, TypeScript, Tailwind CSS, React
