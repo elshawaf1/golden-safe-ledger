@@ -8,14 +8,14 @@ export function cairoToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
 }
 
-const egpFmt = new Intl.NumberFormat("ar-EG", {
+const egpFmt = new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 0,
   maximumFractionDigits: 2,
 });
 export const egp = (n: number | string | null | undefined) =>
   `${egpFmt.format(Number(n ?? 0))} ج.م`;
 export const grams = (n: number | string) =>
-  `${new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 3 }).format(Number(n))} جم`;
+  `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 }).format(Number(n))} جم`;
 export const formatDate = (d: string) =>
   new Intl.DateTimeFormat("ar-EG", { dateStyle: "full", timeZone: "UTC" }).format(
     new Date(`${d}T00:00:00Z`),
