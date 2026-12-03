@@ -1,333 +1,321 @@
-export type Json =
-  | string
-  | number
-  | boolean
-  | null
-  | { [key: string]: Json | undefined }
-  | Json[]
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.1"
-  }
+    PostgrestVersion: "17.1";
+  };
   public: {
     Tables: {
       business_days: {
         Row: {
-          business_date: string
-          closing_balance: number
-          created_at: string
-          id: string
-          opened_by: string | null
-          opening_balance: number
-          purchases_count: number
-          sales_count: number
-          total_additions: number
-          total_deductions: number
-          total_purchases: number
-          total_sales: number
-          updated_at: string
-        }
-        ComputedFields: never
+          business_date: string;
+          closing_balance: number;
+          created_at: string;
+          id: string;
+          opened_by: string | null;
+          opening_balance: number;
+          purchases_count: number;
+          sales_count: number;
+          total_additions: number;
+          total_deductions: number;
+          total_purchases: number;
+          total_sales: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
         Insert: {
-          business_date: string
-          closing_balance: number
-          created_at?: string
-          id?: string
-          opened_by?: string | null
-          opening_balance: number
-          purchases_count?: number
-          sales_count?: number
-          total_additions?: number
-          total_deductions?: number
-          total_purchases?: number
-          total_sales?: number
-          updated_at?: string
-        }
+          business_date: string;
+          closing_balance: number;
+          created_at?: string;
+          id?: string;
+          opened_by?: string | null;
+          opening_balance: number;
+          purchases_count?: number;
+          sales_count?: number;
+          total_additions?: number;
+          total_deductions?: number;
+          total_purchases?: number;
+          total_sales?: number;
+          updated_at?: string;
+        };
         Update: {
-          business_date?: string
-          closing_balance?: number
-          created_at?: string
-          id?: string
-          opened_by?: string | null
-          opening_balance?: number
-          purchases_count?: number
-          sales_count?: number
-          total_additions?: number
-          total_deductions?: number
-          total_purchases?: number
-          total_sales?: number
-          updated_at?: string
-        }
-        Relationships: []
-      }
+          business_date?: string;
+          closing_balance?: number;
+          created_at?: string;
+          id?: string;
+          opened_by?: string | null;
+          opening_balance?: number;
+          purchases_count?: number;
+          sales_count?: number;
+          total_additions?: number;
+          total_deductions?: number;
+          total_purchases?: number;
+          total_sales?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       safe_transactions: {
         Row: {
-          amount: number
-          balance_after: number
-          balance_before: number
-          business_day_id: string
-          created_at: string
-          created_by: string | null
-          description: string | null
-          id: string
-          movement_type: string
-          related_transaction_id: string | null
-          request_id: string
-        }
-        ComputedFields: never
+          amount: number;
+          balance_after: number;
+          balance_before: number;
+          business_day_id: string;
+          created_at: string;
+          created_by: string | null;
+          description: string | null;
+          id: string;
+          movement_type: string;
+          related_transaction_id: string | null;
+          request_id: string;
+        };
+        ComputedFields: never;
         Insert: {
-          amount: number
-          balance_after: number
-          balance_before: number
-          business_day_id: string
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          id?: string
-          movement_type: string
-          related_transaction_id?: string | null
-          request_id: string
-        }
+          amount: number;
+          balance_after: number;
+          balance_before: number;
+          business_day_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          movement_type: string;
+          related_transaction_id?: string | null;
+          request_id: string;
+        };
         Update: {
-          amount?: number
-          balance_after?: number
-          balance_before?: number
-          business_day_id?: string
-          created_at?: string
-          created_by?: string | null
-          description?: string | null
-          id?: string
-          movement_type?: string
-          related_transaction_id?: string | null
-          request_id?: string
-        }
+          amount?: number;
+          balance_after?: number;
+          balance_before?: number;
+          business_day_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          description?: string | null;
+          id?: string;
+          movement_type?: string;
+          related_transaction_id?: string | null;
+          request_id?: string;
+        };
         Relationships: [
           {
-            foreignKeyName: "safe_transactions_business_day_id_fkey"
-            columns: ["business_day_id"]
-            isOneToOne: false
-            referencedRelation: "business_days"
-            referencedColumns: ["id"]
+            foreignKeyName: "safe_transactions_business_day_id_fkey";
+            columns: ["business_day_id"];
+            isOneToOne: false;
+            referencedRelation: "business_days";
+            referencedColumns: ["id"];
           },
           {
-            foreignKeyName: "safe_transactions_related_transaction_id_fkey"
-            columns: ["related_transaction_id"]
-            isOneToOne: true
-            referencedRelation: "transactions"
-            referencedColumns: ["id"]
+            foreignKeyName: "safe_transactions_related_transaction_id_fkey";
+            columns: ["related_transaction_id"];
+            isOneToOne: true;
+            referencedRelation: "transactions";
+            referencedColumns: ["id"];
           },
-        ]
-      }
+        ];
+      };
       transactions: {
         Row: {
-          amount: number
-          business_day_id: string
-          created_at: string
-          created_by: string | null
-          id: string
-          karat: number
-          product_name: string
-          request_id: string
-          transaction_type: string
-          weight_grams: number
-        }
-        ComputedFields: never
+          amount: number;
+          business_day_id: string;
+          created_at: string;
+          created_by: string | null;
+          id: string;
+          karat: number;
+          product_name: string;
+          request_id: string;
+          transaction_type: string;
+          weight_grams: number;
+        };
+        ComputedFields: never;
         Insert: {
-          amount: number
-          business_day_id: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          karat: number
-          product_name: string
-          request_id: string
-          transaction_type: string
-          weight_grams: number
-        }
+          amount: number;
+          business_day_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          karat: number;
+          product_name: string;
+          request_id: string;
+          transaction_type: string;
+          weight_grams: number;
+        };
         Update: {
-          amount?: number
-          business_day_id?: string
-          created_at?: string
-          created_by?: string | null
-          id?: string
-          karat?: number
-          product_name?: string
-          request_id?: string
-          transaction_type?: string
-          weight_grams?: number
-        }
+          amount?: number;
+          business_day_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          id?: string;
+          karat?: number;
+          product_name?: string;
+          request_id?: string;
+          transaction_type?: string;
+          weight_grams?: number;
+        };
         Relationships: [
           {
-            foreignKeyName: "transactions_business_day_id_fkey"
-            columns: ["business_day_id"]
-            isOneToOne: false
-            referencedRelation: "business_days"
-            referencedColumns: ["id"]
+            foreignKeyName: "transactions_business_day_id_fkey";
+            columns: ["business_day_id"];
+            isOneToOne: false;
+            referencedRelation: "business_days";
+            referencedColumns: ["id"];
           },
-        ]
-      }
-    }
+        ];
+      };
+    };
     Views: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     Functions: {
       open_business_day: {
-        Args: { p_opening: number; p_request_id: string }
-        Returns: string
-      }
+        Args: { p_opening: number; p_request_id: string };
+        Returns: string;
+      };
       record_gold_transaction: {
         Args: {
-          p_amount: number
-          p_karat: number
-          p_product: string
-          p_request_id: string
-          p_type: string
-          p_weight: number
-        }
-        Returns: string
-      }
+          p_amount: number;
+          p_karat: number;
+          p_product: string;
+          p_request_id: string;
+          p_type: string;
+          p_weight: number;
+        };
+        Returns: string;
+      };
       record_manual_adjustment: {
         Args: {
-          p_amount: number
-          p_description: string
-          p_direction: string
-          p_request_id: string
-        }
-        Returns: string
-      }
-      shop_today: { Args: Record<PropertyKey, never>; Returns: string }
-    }
+          p_amount: number;
+          p_description: string;
+          p_direction: string;
+          p_request_id: string;
+        };
+        Returns: string;
+      };
+      shop_today: { Args: Record<PropertyKey, never>; Returns: string };
+    };
     Enums: {
-      [_ in never]: never
-    }
+      [_ in never]: never;
+    };
     CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
+      [_ in never]: never;
+    };
+  };
+};
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
+      Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R;
       }
       ? R
       : never
-    : never
+    : never;
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I
+      Insert: infer I;
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I
+        Insert: infer I;
       }
       ? I
       : never
-    : never
+    : never;
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema["Tables"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U
+      Update: infer U;
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U
+        Update: infer U;
       }
       ? U
       : never
-    : never
+    : never;
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema["Enums"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never
+    : never;
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema["CompositeTypes"]
-    | { schema: keyof DatabaseWithoutInternals },
+    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
+    schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
+  schema: keyof DatabaseWithoutInternals;
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never
+    : never;
 
 export const Constants = {
   public: {
     Enums: {},
   },
-} as const
+} as const;

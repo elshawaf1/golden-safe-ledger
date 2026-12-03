@@ -1,92 +1,116 @@
-# Golden Safe Ledger
+# Golden Safe Ledger — نظام إدارة محل الذهب
 
-Build an app that Updated Safe Management Business Logic
+A static, Arabic (RTL) gold-shop management app for daily sales, purchases, cash-safe
+movements, and per-day history. Built with React, Vite, TypeScript, Tailwind CSS, React
+Router and Supabase.
 
-The cash safe must be automatically updated whenever a sale or purchase is recorded.
+## Features
 
-Daily opening balance
+- **الرئيسية (Dashboard)** — today's date, current safe balance, sales/purchases totals and
+  counts, latest movements.
+- **تسجيل العمليات (Operations)** — record a sale or purchase with product name, weight,
+  karat, and amount. Sales add to the safe, purchases subtract from it.
+- **الخزنة اليوم (Safe)** — view today's movements and add/deduct cash manually with a
+  description. Withdrawals cannot exceed the balance.
+- **سجل الأيام (History)** — every day's opening balance, sales, purchases, additions,
+  deductions and closing balance; open any day for its full transactions and movements.
 
-At the beginning of each business day:
+Business rules are enforced by atomic PostgreSQL functions (`open_business_day`,
+`record_gold_transaction`, `record_manual_adjustment`), not in the browser:
 
-The user manually enters the actual cash available in the safe.
+- Each day's opening balance is entered manually; it is never assumed from yesterday.
+- Every transaction updates the safe exactly once and is idempotent via a unique
+  `request_id`.
+- Historical days are never rewritten.
+- Closing = opening + sales − purchases + additions − deductions.
+- All amounts are stored as `numeric(14,2)` in EGP.
 
-Save this amount as the opening balance for that day.
+## Stack
 
-Do not automatically assume yesterday's closing balance is today's actual opening balance.
+React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router (HashRouter) ·
+TanStack Query · Supabase (Postgres, Auth, RLS) · Lucide icons.
 
-Preserve all previous daily records.
-
-Sales
-
-When recording a sale:
-
-Product name.
-
-Gold weight in grams.
-
-Gold karat.
-
-Transaction amount in EGP.
-
-Automatically ADD the transaction amount to the cash safe.
-
-Purchases
-
-When recording a purchase:
-
-Product name.
-
-Gold weight in grams.
-
-Gold karat.
-
-Transaction amount in EGP.
-
-Automatically SUBTRACT the transaction amount from the cash safe.
-
-Manual adjustments
-
-Allow the user to manually add or deduct cash with a description.
-
-Daily closing
-
-Calculate:
-
-Closing Balance = Opening Balance + Sales Amounts - Purchase Amounts + Manual Additions - Manual Deductions.
-
-Display opening and closing balances for every day.
-
-Important
-
-Every financial transaction must update the safe exactly once.
-
-Use atomic PostgreSQL functions.
-
-Prevent duplicate processing.
-
-Never modify historical opening or closing balances when a new day starts.
-
-Record every balance movement in safe_transactions.
-
-All amounts must be stored in EGP with appropriate decimal precision.
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2ddff954-898e-4fa2-8469-7090b8a530bb).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env   # then fill in your Supabase values
 npm run dev
 ```
+
+Environment variables (see `.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL, e.g. `https://<ref>.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Publishable (anon) key — safe in the browser |
+| `VITE_BASE_PATH` | `/` locally; `/<repo-name>/` for a GitHub Pages project site |
+
+Never put the `service_role`/secret key in any `VITE_*` variable or in this repo.
+
+## Database
+
+The schema is applied to the Supabase project **golden** (`tmswzcxfrybkcndawzsh`). The
+source of truth is [`drizzle/migrations/0000_safe_management.sql`](drizzle/migrations/0000_safe_management.sql).
+
+It creates:
+
+- `business_days` — opening/closing balances and daily totals.
+- `transactions` — sales and purchases (product, weight, karat, amount).
+- `safe_transactions` — every balance movement (opening, sale, purchase, manual add/deduct).
+- Atomic functions and RLS read policies for signed-in users.
+
+To recreate it on another project, run that SQL file in the Supabase SQL editor.
+
+### First admin account
+
+1. Open Supabase Dashboard → **Authentication** → **Users** → **Add user**.
+2. Enter an email and password and confirm the user (disable "send email" if offered).
+3. Sign in at the app's `/auth` page with those credentials.
+
+If you prefer self sign-up, enable email confirmation in
+**Authentication → Providers → Email** and add your deployed URL to the redirect allow-list.
+
+## Scripts
+
+```sh
+npm run dev        # start Vite dev server
+npm run build      # production build to dist/
+npm run preview    # preview the production build
+npm run lint       # ESLint + Prettier
+npm run format     # format with Prettier
+npm test           # Vitest
+```
+
+## Testing
+
+```sh
+npm test
+```
+
+The suite covers money formatting, movement direction handling, movement labels, and the
+Cairo "today" helper. For end-to-end checks, open a business day, record a sale and a
+purchase, add and deduct cash, then confirm the balance and history match the formula.
+
+## Deploy to GitHub Pages
+
+Routing uses `HashRouter`, so no server rewrites are needed on GitHub Pages.
+
+1. Push to `main`.
+2. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Repo → **Settings → Secrets and variables → Actions** → add:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+4. The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds
+   with `VITE_BASE_PATH=/<repo-name>/` and deploys `dist/` on every push to `main`.
+5. In Supabase **Authentication → URL Configuration**, set the Site URL and add the Pages
+   URL (`https://<user>.github.io/<repo>/`) to the redirect allow-list.
+
+For a user/organization page (`https://<user>.github.io/`), set `VITE_BASE_PATH` to `/`.
+
+## Security
+
+- RLS is enabled; the browser only uses the publishable key.
+- The `service_role` key must never reach frontend code.
+- If a Supabase personal access token was ever shared in plain text, rotate it at
+  <https://supabase.com/dashboard/account/tokens>.

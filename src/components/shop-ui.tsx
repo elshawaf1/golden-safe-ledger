@@ -11,7 +11,15 @@ import type { Database } from "@/integrations/supabase/types";
 type Movement = Database["public"]["Tables"]["safe_transactions"]["Row"];
 type Tx = Database["public"]["Tables"]["transactions"]["Row"];
 
-export function Stat({ label, value, tone }: { label: string; value: string; tone?: "gold" | "in" | "out" }) {
+export function Stat({
+  label,
+  value,
+  tone,
+}: {
+  label: string;
+  value: string;
+  tone?: "gold" | "in" | "out";
+}) {
   const toneCls =
     tone === "gold" ? "bg-primary text-primary-foreground" : "bg-card text-card-foreground border";
   const valueCls = tone === "in" ? "text-success" : tone === "out" ? "text-destructive" : "";
@@ -24,7 +32,11 @@ export function Stat({ label, value, tone }: { label: string; value: string; ton
 }
 
 export function EmptyState({ text }: { text: string }) {
-  return <div className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">{text}</div>;
+  return (
+    <div className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">
+      {text}
+    </div>
+  );
 }
 
 export function OpenDayCard() {
@@ -62,8 +74,17 @@ export function OpenDayCard() {
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="flex-1">
           <Label htmlFor="opening">رصيد الافتتاح (ج.م)</Label>
-          <Input id="opening" type="number" inputMode="decimal" min="0" step="0.01" className="mt-1 h-12 text-lg"
-            value={amount} onChange={(e) => setAmount(e.target.value)} required />
+          <Input
+            id="opening"
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.01"
+            className="mt-1 h-12 text-lg"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            required
+          />
         </div>
         <Button type="submit" size="lg" className="h-12" disabled={!valid || m.isPending}>
           {m.isPending ? "جارٍ الحفظ..." : "فتح اليوم"}
@@ -91,9 +112,13 @@ export function MovementsTable({ movements }: { movements: Movement[] }) {
           {movements.map((mv) => (
             <tr key={mv.id} className="border-t">
               <td className="p-3 whitespace-nowrap">{formatTime(mv.created_at)}</td>
-              <td className="p-3 whitespace-nowrap">{MOVEMENT_LABELS[mv.movement_type] ?? mv.movement_type}</td>
+              <td className="p-3 whitespace-nowrap">
+                {MOVEMENT_LABELS[mv.movement_type] ?? mv.movement_type}
+              </td>
               <td className="p-3 min-w-40">{mv.description}</td>
-              <td className={`p-3 whitespace-nowrap font-semibold tabular-nums ${isOutflow(mv.movement_type) ? "text-destructive" : "text-success"}`}>
+              <td
+                className={`p-3 whitespace-nowrap font-semibold tabular-nums ${isOutflow(mv.movement_type) ? "text-destructive" : "text-success"}`}
+              >
                 {mv.movement_type === "opening" ? "" : isOutflow(mv.movement_type) ? "− " : "+ "}
                 {egp(mv.amount)}
               </td>
@@ -126,7 +151,9 @@ export function TransactionsTable({ transactions }: { transactions: Tx[] }) {
             <tr key={t.id} className="border-t">
               <td className="p-3 whitespace-nowrap">{formatTime(t.created_at)}</td>
               <td className="p-3">
-                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.transaction_type === "sale" ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"}`}>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${t.transaction_type === "sale" ? "bg-success/15 text-success" : "bg-destructive/15 text-destructive"}`}
+                >
                   {t.transaction_type === "sale" ? "بيع" : "شراء"}
                 </span>
               </td>

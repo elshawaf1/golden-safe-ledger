@@ -8,14 +8,22 @@ export function cairoToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo" }).format(new Date());
 }
 
-const egpFmt = new Intl.NumberFormat("ar-EG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-export const egp = (n: number | string | null | undefined) => `${egpFmt.format(Number(n ?? 0))} ج.م`;
+const egpFmt = new Intl.NumberFormat("ar-EG", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+export const egp = (n: number | string | null | undefined) =>
+  `${egpFmt.format(Number(n ?? 0))} ج.م`;
 export const grams = (n: number | string) =>
   `${new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 3 }).format(Number(n))} جم`;
 export const formatDate = (d: string) =>
-  new Intl.DateTimeFormat("ar-EG", { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+  new Intl.DateTimeFormat("ar-EG", { dateStyle: "full", timeZone: "UTC" }).format(
+    new Date(`${d}T00:00:00Z`),
+  );
 export const formatTime = (ts: string) =>
-  new Intl.DateTimeFormat("ar-EG", { timeStyle: "short", timeZone: "Africa/Cairo" }).format(new Date(ts));
+  new Intl.DateTimeFormat("ar-EG", { timeStyle: "short", timeZone: "Africa/Cairo" }).format(
+    new Date(ts),
+  );
 
 export const MOVEMENT_LABELS: Record<string, string> = {
   opening: "رصيد افتتاح",
@@ -46,8 +54,16 @@ export const dayQuery = (date: string) =>
       if (error) throw error;
       if (!day) return { day: null, transactions: [], movements: [] };
       const [tx, mv] = await Promise.all([
-        supabase.from("transactions").select("*").eq("business_day_id", day.id).order("created_at", { ascending: false }),
-        supabase.from("safe_transactions").select("*").eq("business_day_id", day.id).order("created_at", { ascending: false }),
+        supabase
+          .from("transactions")
+          .select("*")
+          .eq("business_day_id", day.id)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("safe_transactions")
+          .select("*")
+          .eq("business_day_id", day.id)
+          .order("created_at", { ascending: false }),
       ]);
       if (tx.error) throw tx.error;
       if (mv.error) throw mv.error;
