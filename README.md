@@ -8,8 +8,9 @@ Router and Supabase.
 
 - **الرئيسية (Dashboard)** — today's date, current safe balance, sales/purchases totals and
   counts, latest movements.
-- **تسجيل العمليات (Operations)** — record a sale or purchase with product name, weight,
-  karat, and amount. Sales add to the safe, purchases subtract from it.
+- **تسجيل العمليات (Operations)** — record one or many sale/purchase rows with product name,
+  weight, karat, amount and gold price, then save them all in a single atomic batch. Sales
+  add to the safe, purchases subtract from it.
 - **الخزنة اليوم (Safe)** — view today's movements and add/deduct cash manually with a
   description. Withdrawals cannot exceed the balance.
 - **سجل الأيام (History)** — every day's opening balance, sales, purchases, additions,

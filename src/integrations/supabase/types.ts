@@ -191,6 +191,10 @@ export type Database = {
         };
         Returns: string;
       };
+      record_gold_transactions: {
+        Args: { p_items: Json };
+        Returns: string[];
+      };
       record_manual_adjustment: {
         Args: {
           p_amount: number;
