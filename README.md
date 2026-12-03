@@ -62,14 +62,15 @@ It creates:
 
 To recreate it on another project, run that SQL file in the Supabase SQL editor.
 
-### First admin account
+### Accounts
 
-1. Open Supabase Dashboard → **Authentication** → **Users** → **Add user**.
-2. Enter an email and password and confirm the user (disable "send email" if offered).
-3. Sign in at the app's `/auth` page with those credentials.
+Email confirmation is disabled on the **golden** project, so there is one simple flow: go to
+`/auth`, enter an email and a password, and the app signs in — creating the account first if
+it does not exist. No email confirmation step.
 
-If you prefer self sign-up, enable email confirmation in
-**Authentication → Providers → Email** and add your deployed URL to the redirect allow-list.
+- Supabase enforces a minimum password length of 6 characters (platform limit).
+- You can also create users manually in Supabase Dashboard → **Authentication** → **Users**.
+- The Site URL and redirect allow-list point at the deployed Pages URL.
 
 ## Scripts
 
